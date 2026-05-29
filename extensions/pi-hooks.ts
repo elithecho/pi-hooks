@@ -33,7 +33,7 @@ type ToolEvent = {
 function findHooksDir(start: string): string | undefined {
 	let current = path.resolve(start);
 	while (true) {
-		const hooksDir = path.join(current, ".pi", "hooks");
+		const hooksDir = path.join(current, ".pi", "pi-hooks");
 		if (existsSync(hooksDir)) return hooksDir;
 
 		const parent = path.dirname(current);

@@ -1,12 +1,12 @@
 # @elithecho/pi-hooks
 
-A [pi](https://pi.dev) extension that runs **repo-local JSON hooks** after pi tool events. Define checks in `.pi/hooks/*.json`; when a hook exits `0`, nothing happens. When it exits non-zero, pi surfaces the hook output back to the agent and user.
+A [pi](https://pi.dev) extension that runs **repo-local JSON hooks** after pi tool events. Define checks in `.pi/pi-hooks/*.json`; when a hook exits `0`, nothing happens. When it exits non-zero, pi surfaces the hook output back to the agent and user.
 
 > **Status:** Early release. Currently wired for successful `edit` tool results.
 
 ## Features
 
-- **Repo-local hooks** — each repository can define its own `.pi/hooks/*.json` files
+- **Repo-local hooks** — each repository can define its own `.pi/pi-hooks/*.json` files
 - **Edit hook support** — runs after successful `edit` tool calls
 - **Silent success** — passing hooks do not clutter the conversation
 - **Visible failures** — non-zero exit codes append stdout/stderr to the tool result and mark it as an error
@@ -31,8 +31,8 @@ pi -e /Users/elijah/Workspace/pi-hooks
 Create a hook in your repo:
 
 ```bash
-mkdir -p .pi/hooks
-cat > .pi/hooks/alembic.json <<'JSON'
+mkdir -p .pi/pi-hooks
+cat > .pi/pi-hooks/alembic.json <<'JSON'
 {
   "name": "alembic-check",
   "event": "edit",
@@ -120,7 +120,7 @@ Hooks receive:
 | `PI_HOOK_NAME` | Hook display name |
 | `PI_HOOK_FILE` | Absolute path to the JSON hook file |
 | `PI_TOOL_NAME` | pi tool name that triggered the hook |
-| `PI_REPO_ROOT` | Repository root containing `.pi/hooks` |
+| `PI_REPO_ROOT` | Repository root containing `.pi/pi-hooks` |
 | `PI_CWD` | pi's current working directory |
 | `PI_CHANGED_PATHS` | Newline-separated absolute paths from the tool input |
 
@@ -139,7 +139,7 @@ For your case:
 Put it at:
 
 ```text
-~/Workspace/a440/paperbase/.pi/hooks/alembic.json
+~/Workspace/a440/paperbase/.pi/pi-hooks/alembic.json
 ```
 
 Any pi edit under:
