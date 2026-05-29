@@ -1,0 +1,13 @@
+{
+  "name": "@elithecho/pi-hooks",
+  "version": "0.1.0",
+  "description": "Pi extension that runs repository-local JSON hook scripts after tool events.",
+  "keywords": ["pi-package", "pi", "hooks"],
+  "type": "module",
+  "pi": {
+    "extensions": ["./extensions/pi-hooks.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
